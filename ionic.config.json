@@ -1,0 +1,7 @@
+{
+  "name": "acc-back",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

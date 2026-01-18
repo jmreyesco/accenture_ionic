@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Categories</ion-title>     
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="openTask()">
+       <ion-icon name="folder-outline"></ion-icon>
+       </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- ➕ Add Category -->
+  <ion-item lines="full">
+    <ion-input
+      label="New category"
+      labelPlacement="floating"
+      placeholder="Enter category name"
+      [(ngModel)]="newCategoryName"
+      clearInput>
+    </ion-input>
+
+    <ion-button
+      slot="end"
+      color="primary"
+      [disabled]="!newCategoryName.trim()"
+      (click)="addCategory()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  <!-- 📂 Category List -->
+  <ion-list>
+    <ion-item
+      *ngFor="let category of categories; trackBy: trackByCategoryId"
+      lines="inset">
+
+      <ion-icon name="folder-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        <h2>{{ category.name }}</h2>
+      </ion-label>
+
+      <!-- Actions -->
+      <ion-buttons slot="end">
+        <ion-button fill="clear" color="medium" (click)="editCategory(category)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button fill="clear" color="danger" (click)="deleteCategory(category)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>

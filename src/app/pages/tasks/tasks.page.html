@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="openAddTaskModal()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- FILTERS -->
+  <ion-card>
+    <ion-card-content>
+      <ion-searchbar
+        placeholder="Search tasks..."
+        [(ngModel)]="searchTerm"
+        (ionInput)="filterTasks()"
+      >
+      </ion-searchbar>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Category</ion-label>
+        <ion-select
+          [(ngModel)]="selectedCategoryId"
+          (ionChange)="filterTasks()"
+        >
+          <ion-select-option [value]="undefined">
+            All categories
+          </ion-select-option>
+
+          <ion-select-option
+            *ngFor="let category of categories"
+            [value]="category.id"
+          >
+            {{ category.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- TASK LIST -->
+  <ion-list lines="none">
+    <ion-item
+      *ngFor="let task of filteredTasks; trackBy: trackByTaskId"
+      [class.task-completed]="task.completed"
+    >
+      <ion-checkbox
+        slot="start"
+        [checked]="task.completed"
+        (ionChange)="completeTask(task.id)"
+      >
+      </ion-checkbox>
+
+      <ion-label>
+        <h2>{{ task.title }}</h2>
+        <p *ngIf="task.categoryId">{{ getCategoryName(task.categoryId) }}</p>
+      </ion-label>
+
+      <ion-button
+        slot="end"
+        fill="clear"
+        color="medium"
+        (click)="deleteTask(task.id)"
+      >
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="featureFlags.isCategoriesEnabled()">
+    <ion-label>Configurado desde Firebase</ion-label>
+  </ion-item>
+ 
+</ion-content>

@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="openAddCategories()">
+        <ion-icon name="folder-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form (ngSubmit)="onSubmit()" #taskForm="ngForm">
+
+    <!-- 📝 Task Title -->
+    <ion-item lines="full">
+      <ion-input
+        label="Task title"
+        labelPlacement="floating"
+        placeholder="Enter task title"
+        [(ngModel)]="task.title"
+        name="title"
+        required
+        clearInput>
+      </ion-input>
+    </ion-item>
+
+    <ion-note color="danger" *ngIf="taskForm.submitted && !task.title">
+      Title is required
+    </ion-note>
+
+    <!-- 🗒 Description -->
+    <ion-item lines="full">
+      <ion-textarea
+        label="Description"
+        labelPlacement="floating"
+        placeholder="Optional description"
+        autoGrow
+        [(ngModel)]="task.description"
+        name="description">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- 📂 Category -->
+    <ion-item lines="full">
+      <ion-select
+        label="Category"
+        labelPlacement="floating"
+        [(ngModel)]="task.categoryId"
+        name="categoryId"
+        interface="popover"
+        required>
+        <ion-select-option
+          *ngFor="let category of categories; trackBy: trackByCategoryId"
+          [value]="category.id">
+          {{ category.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-note color="danger" *ngIf="taskForm.submitted && !task.categoryId">
+      Category is required
+    </ion-note>
+
+    <!-- 💾 Save Button -->
+    <ion-button
+      expand="block"
+      type="submit"
+      color="primary"
+      [disabled]="!taskForm.form.valid">
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      Save Task
+    </ion-button>
+
+  </form>
+
+  <!-- 🗑 Delete (Edit mode only) -->
+  <ion-button
+    *ngIf="isEditMode"
+    expand="block"
+    fill="outline"
+    color="danger"
+    (click)="onDelete()">
+    <ion-icon slot="start" name="trash-outline"></ion-icon>
+    Delete Task
+  </ion-button>
+
+</ion-content>
